@@ -30,7 +30,7 @@ inputs:
     required: false
   bridge_version:
     description: "Bridge component version"
-    default: "3.9.2"
+    default: "3.11.0"
     required: false
   #------------Polaris related inputs------------------------#
   polaris_project:
@@ -336,6 +336,8 @@ runs:
         blackducksca_fixpr_filter_severities: 'CRITICAL,HIGH,MEDIUM'
         blackducksca_scan_failure_severities: NONE
         # blackduck_fixpr_useUpgradeGuidance: 'SHORT_TERM,LONG_TERM'
+        bridgecli_install_directory: ${{inputs.bridge_install_folder}}
+        # bridgecli_download_version: ${{inputs.bridge_version}}
         github_token: ${{ inputs.github_token }} # Mandatory when blackduck_fixpr_enabled is set to 'true'
       env:
         DETECT_PROJECT_NAME: ${{inputs.blackduck_project}}
@@ -367,6 +369,7 @@ runs:
         blackducksca_scan_full: false
         blackducksca_prcomment_enabled: ${{ inputs.blackduck_prComment_enabled }} 
         blackducksca_scan_failure_severities: NONE
+        bridgecli_install_directory: ${{inputs.bridge_install_folder}}
         github_token: ${{ inputs.github_token }} # Mandatory when blackduck_automation_prcomment is set to 'true'
       env:
         DETECT_PROJECT_NAME: ${{inputs.blackduck_project}}
@@ -438,8 +441,7 @@ runs:
         coverity_stream_name: ${{ inputs.coverity_stream }}
         ### Coverity Connect users - Uncomment below
         coverity_local: ${{ inputs.coverity_local }}
-        # bridge_install_directory: ${{inputs.bridge_install_folder}}
-        # bridge_download_version: ${{inputs.bridge_version}}
+        bridgecli_install_directory: ${{inputs.bridge_install_folder}}
       continue-on-error: true
 
     - if: ${{inputs.coverity == 'true' && inputs.coverity_sarif == 'true'}}
@@ -511,6 +513,7 @@ runs:
           polaris_reports_sarif_issue_types: 'SCA, SAST' 
           polaris_upload_sarif_report: ${{inputs.polaris_nextgen_sarif}} 
           github_token: ${{ inputs.github_token }}  # Required when polaris_upload_sarif_report is set as true
+          bridgecli_install_directory: ${{inputs.bridge_install_folder}}
       env:
         DETECT_ACCURACY_REQUIRED: NONE  
       continue-on-error: true

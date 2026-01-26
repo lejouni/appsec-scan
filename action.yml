@@ -337,7 +337,7 @@ runs:
         blackducksca_scan_failure_severities: NONE
         # blackduck_fixpr_useUpgradeGuidance: 'SHORT_TERM,LONG_TERM'
         bridgecli_install_directory: ${{inputs.bridge_install_folder}}
-        # bridgecli_download_version: ${{inputs.bridge_version}}
+        bridgecli_download_version: ${{inputs.bridge_version}}
         github_token: ${{ inputs.github_token }} # Mandatory when blackduck_fixpr_enabled is set to 'true'
       env:
         DETECT_PROJECT_NAME: ${{inputs.blackduck_project}}
@@ -370,6 +370,7 @@ runs:
         blackducksca_prcomment_enabled: ${{ inputs.blackduck_prComment_enabled }} 
         blackducksca_scan_failure_severities: NONE
         bridgecli_install_directory: ${{inputs.bridge_install_folder}}
+        bridgecli_download_version: ${{inputs.bridge_version}}
         github_token: ${{ inputs.github_token }} # Mandatory when blackduck_automation_prcomment is set to 'true'
       env:
         DETECT_PROJECT_NAME: ${{inputs.blackduck_project}}
@@ -442,6 +443,7 @@ runs:
         ### Coverity Connect users - Uncomment below
         coverity_local: ${{ inputs.coverity_local }}
         bridgecli_install_directory: ${{inputs.bridge_install_folder}}
+        bridgecli_download_version: ${{inputs.bridge_version}}
       continue-on-error: true
 
     - if: ${{inputs.coverity == 'true' && inputs.coverity_sarif == 'true'}}
@@ -514,6 +516,7 @@ runs:
           polaris_upload_sarif_report: ${{inputs.polaris_nextgen_sarif}} 
           github_token: ${{ inputs.github_token }}  # Required when polaris_upload_sarif_report is set as true
           bridgecli_install_directory: ${{inputs.bridge_install_folder}}
+          bridgecli_download_version: ${{inputs.bridge_version}}
       env:
         DETECT_ACCURACY_REQUIRED: NONE  
       continue-on-error: true

@@ -184,6 +184,9 @@ inputs:
     description: "Given name is used for sarif tool name for Black Duck rapid scan results. Default is Black Duck Intelligent"
     required: false
     default: "BlackDuck SCA Rapid"
+  blackduck_detect_args:
+    description: Custom arguments for Black Duck detect
+    required: false
   #------------coverity related inputs------------------------#
   coverity_url:
     description: URL for coverity.
@@ -339,6 +342,7 @@ runs:
         bridgecli_install_directory: ${{inputs.bridge_install_folder}}
         bridgecli_download_version: ${{inputs.bridge_version}}
         github_token: ${{ inputs.github_token }} # Mandatory when blackduck_fixpr_enabled is set to 'true'
+        detect_args: ${{inputs.blackduck_detect_args}}
       env:
         DETECT_PROJECT_NAME: ${{inputs.blackduck_project}}
         DETECT_PROJECT_VERSION_NAME: ${{inputs.blackduck_version}}
